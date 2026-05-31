@@ -12,6 +12,17 @@ body
   min-height: 100%;
 }
 
+body
+{
+  /* page layout + centering */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #064e4b, #0f766e, #99f6e4);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
 .calculator
 {
   /* page layout + centering */
@@ -19,12 +30,17 @@ body
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  padding: 28px 24px 24px;
+  width: 320px;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
-  padding: 2.5rem 1rem;
-  min-height: 100vh;
-  width: 100vw;
-
-  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
 }
 
 .display
@@ -82,12 +98,33 @@ body
   cursor: pointer;
   font-size: 1.25rem;
   font-weight: 600;
+  transition: transform 0.1s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+
+/* Note: hover styles are defined below using .calc-number:hover etc. */
+
 
 .calc-number
 {
   background: #ffffff;
 }
+
+.calc-number:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  box-shadow:
+    0 0 18px rgba(34, 211, 238, 0.45),
+    0 0 40px rgba(20, 184, 166, 0.25);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+
 
 .calc-number[data-val="0"]
 {
@@ -98,6 +135,25 @@ body
 .calc-ac
 {
   background: #d4d4d8;
+}
+
+.calc-func,
+.calc-ac
+{
+  background: #d4d4d8;
+}
+
+.calc-func:hover,
+.calc-ac:hover
+{
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(110, 231, 183, 0.6);
+  box-shadow:
+    0 0 18px rgba(110, 231, 183, 0.45),
+    0 0 40px rgba(45, 212, 191, 0.22);
+  color: #ffffff;
+  transform: translateY(-2px);
+
 }
 
 .calc-operator,
@@ -115,4 +171,12 @@ body
 .calc-btn:active
 {
   transform: scale(0.98);
+  background: rgb(9, 201, 201);
+}
+
+h1{
+  color: white;
+  font-size: 1.5em;
+  padding-bottom: 20px;
+  align-text: center;
 }
