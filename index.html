@@ -4,14 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculator App</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="calculator">
-  <input type="text" id="result" readonly>
-  <div class="buttons">
-     <div class="grid-buttons">
+  <!--
+    Calculator UI (simple structure)
+    - Display: input shows the current value/result
+    - Keypad: grid of buttons for numbers, operators, and actions
+  -->
 
-        <!-- Row 1 -->
+  <main class="calculator" aria-label="Calculator">
+    <!-- Display area -->
+    <section class="display" aria-label="Calculator display">
+      <input
+        type="text"
+        id="result"
+        readonly
+        aria-label="Calculator display"
+        placeholder="0"
+      >
+    </section>
+
+    <!-- Keypad area -->
+    <section class="keypad" aria-label="Calculator keypad">
+      <div class="grid-buttons">
+        <!-- Row 1 (actions + operator) -->
         <button class="calc-btn calc-ac" data-val="AC">AC</button>
         <button class="calc-btn calc-func" data-val="+/-">+/-</button>
         <button class="calc-btn calc-func" data-val="%">%</button>
@@ -35,13 +52,13 @@
         <button class="calc-btn calc-number" data-val="3">3</button>
         <button class="calc-btn calc-operator" data-val="+">+</button>
 
-        <!-- Row 5 -->
+        <!-- Row 5 (0 spans 2 columns) -->
         <button class="calc-btn calc-number" data-val="0">0</button>
         <button class="calc-btn calc-number" data-val=".">.</button>
         <button class="calc-btn calc-eq" data-val="=">=</button>
-
       </div>
-  </div>
-  </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
