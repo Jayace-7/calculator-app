@@ -42,6 +42,7 @@ body.dark-mode
   align-items: center;
   justify-content: space-between;
   padding: 32px 32px;
+  margin-bottom: 20px;
 }
 
 .logo img
