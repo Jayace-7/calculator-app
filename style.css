@@ -166,13 +166,17 @@ body
 .calc-btn:hover
 {
   filter: brightness(0.95);
+   transform: translateY(-2px);
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .calc-btn:active
 {
   transform: scale(0.98);
-  background: rgb(9, 201, 201);
+  background: white;
+  color: #f59e0b;
 }
+
 
 h1{
   color: white;
