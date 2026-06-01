@@ -1,136 +1,146 @@
-// Get the display input from the HTML.
-const displayElement = document.getElementById('result');
+// This variable will hold the calculator display input.
+let displayElement;
 
-// Store the number currently showing on the display.
+// This is the number currently showing on the display.
 let currentValue = '0';
 
-// Store the first number before an operator is clicked.
+// This stores the first number after an operator is clicked.
 let previousValue = '';
 
-// Store the operator the user clicked.
-let operation = null;
+// This stores the operator the user clicked: +, -, *, or /.
+let selectedOperator = null;
 
-// Track if the next number should replace the display.
+// This tells the calculator when the next number should start fresh.
 let shouldResetDisplay = false;
 
-// Show the current value on the calculator display.
+// This function updates the display with the current value.
 function updateDisplay() {
   displayElement.value = currentValue;
 }
 
-// Reset the calculator back to zero.
+// This function clears everything and returns the calculator to 0.
 function clearCalculator() {
   currentValue = '0';
   previousValue = '';
-  operation = null;
+  selectedOperator = null;
   shouldResetDisplay = false;
+
   updateDisplay();
 }
 
-// Add a number or decimal point to the display.
-function handleNumber(num) {
-  if (shouldResetDisplay) {
-    currentValue = num;
+// This function runs when a number button is clicked.
+function handleNumber(number) {
+  if (shouldResetDisplay === true) {
+    currentValue = number;
     shouldResetDisplay = false;
-  } else if (currentValue === '0' && num !== '.') {
-    currentValue = num;
-  } else if (num === '.' && currentValue.includes('.')) {
+  } else if (currentValue === '0' && number !== '.') {
+    currentValue = number;
+  } else if (number === '.' && currentValue.includes('.')) {
     return;
   } else {
-    currentValue += num;
+    currentValue = currentValue + number;
   }
 
   updateDisplay();
 }
 
-// Save the operator and prepare for the next number.
-function handleOperator(op) {
-  if (operation !== null && !shouldResetDisplay) {
+// This function runs when an operator button is clicked.
+function handleOperator(operator) {
+  if (selectedOperator !== null && shouldResetDisplay === false) {
     calculate();
   }
 
   previousValue = currentValue;
-  operation = op;
+  selectedOperator = operator;
   shouldResetDisplay = true;
 }
 
-// Change the current number from positive to negative, or negative to positive.
+// This function changes a positive number to negative, or negative to positive.
 function toggleSign() {
-  const num = parseFloat(currentValue);
-  currentValue = (num * -1).toString();
+  const number = parseFloat(currentValue);
+
+  currentValue = (number * -1).toString();
+
   updateDisplay();
 }
 
-// Convert the current number into a percentage.
-function percentage() {
-  const num = parseFloat(currentValue);
-  currentValue = (num / 100).toString();
+// This function turns the current number into a percentage.
+function convertToPercentage() {
+  const number = parseFloat(currentValue);
+
+  currentValue = (number / 100).toString();
+
   updateDisplay();
 }
 
-// Run the special function buttons.
-function handleFunction(func) {
-  if (func === 'AC') {
+// This function decides which special button was clicked.
+function handleFunction(functionValue) {
+  if (functionValue === 'AC') {
     clearCalculator();
-  } else if (func === '+/-') {
+  } else if (functionValue === '+/-') {
     toggleSign();
-  } else if (func === '%') {
-    percentage();
+  } else if (functionValue === '%') {
+    convertToPercentage();
   }
 }
 
-// Do the math when the equals button is clicked.
+// This function calculates the answer.
 function calculate() {
-  if (operation === null || shouldResetDisplay) {
+  if (selectedOperator === null || shouldResetDisplay === true) {
     return;
   }
 
-  const prev = parseFloat(previousValue);
-  const current = parseFloat(currentValue);
-  let result;
+  const firstNumber = parseFloat(previousValue);
+  const secondNumber = parseFloat(currentValue);
+  let answer = 0;
 
-  if (operation === '+') {
-    result = prev + current;
-  } else if (operation === '-') {
-    result = prev - current;
-  } else if (operation === '*') {
-    result = prev * current;
-  } else if (operation === '/') {
-    result = current !== 0 ? prev / current : 0;
+  if (selectedOperator === '+') {
+    answer = firstNumber + secondNumber;
+  } else if (selectedOperator === '-') {
+    answer = firstNumber - secondNumber;
+  } else if (selectedOperator === '*') {
+    answer = firstNumber * secondNumber;
+  } else if (selectedOperator === '/') {
+    answer = secondNumber !== 0 ? firstNumber / secondNumber : 0;
   }
 
-  currentValue = result.toString();
-  operation = null;
+  currentValue = answer.toString();
+  selectedOperator = null;
   shouldResetDisplay = true;
+
   updateDisplay();
 }
 
-// Decide what to do when any calculator button is clicked.
-function handleButtonClick(event) {
-  const button = event.target;
-  const value = button.dataset.val;
+// This is the main click event handler for all calculator buttons.
+function clickEventHandler(event) {
+  const clickedButton = event.target;
+  const buttonValue = clickedButton.dataset.val;
 
-  if (button.classList.contains('calc-number')) {
-    handleNumber(value);
-  } else if (button.classList.contains('calc-operator')) {
-    handleOperator(value);
-  } else if (button.classList.contains('calc-eq')) {
+  if (clickedButton.classList.contains('calc-number')) {
+    handleNumber(buttonValue);
+  } else if (clickedButton.classList.contains('calc-operator')) {
+    handleOperator(buttonValue);
+  } else if (clickedButton.classList.contains('calc-eq')) {
     calculate();
-  } else if (button.classList.contains('calc-ac')) {
+  } else if (clickedButton.classList.contains('calc-ac')) {
     clearCalculator();
-  } else if (button.classList.contains('calc-func')) {
-    handleFunction(value);
+  } else if (clickedButton.classList.contains('calc-func')) {
+    handleFunction(buttonValue);
   }
 }
 
-// Connect all calculator buttons to the click function.
+// This function connects every button to the click event handler.
 function setupCalculator() {
+  displayElement = document.getElementById('result');
+
   const buttons = document.querySelectorAll('.calc-btn');
 
-  buttons.forEach((button) => {
-    button.addEventListener('click', handleButtonClick);
+  buttons.forEach(function (button) {
+    button.addEventListener('click', clickEventHandler);
   });
+
+  updateDisplay();
 }
 
-// Wait for the HTML to load before setting up the calculator.
+// This waits until the HTML is ready, then starts the calculator setup.
 document.addEventListener('DOMContentLoaded', setupCalculator);
