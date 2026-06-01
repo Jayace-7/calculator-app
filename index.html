@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Top navigation">
+    <div class="logo">
+      <img src="forgelogo.png" alt="Forge Works logo">
+    </div>
+    <div class="toggle">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Turn on dark mode">
+      <span id="theme-icon" aria-hidden="true">&#9790;</span>
+      <span id="theme-text">Dark Mode</span>
+    </button>
+    </div>
+  </nav>
+  <!--
+    Calculator UI (simple structure)
+    - Display: input shows the current value/result
+    - Keypad: grid of buttons for numbers, operators, and actions
+  -->
+<main class="calculator" aria-label="Calculator">
+    <!-- Display area -->
+     <h1>CALCULATOR APP</h1>
+    <section class="display" aria-label="Calculator display">
+      <input
+        type="text"
+        id="result"
+        readonly
+        aria-label="Calculator display"
+        placeholder="0"
+      >
+    </section>
+
+    <!-- Keypad area -->
+    <section class="keypad" aria-label="Calculator keypad">
+      <div class="grid-buttons">
+        <!-- Row 1 (actions + operator) -->
+        <button class="calc-btn calc-ac" data-val="AC">AC</button>
+        <button class="calc-btn calc-func" data-val="+/-">+/-</button>
+        <button class="calc-btn calc-func" data-val="%">%</button>
+        <button class="calc-btn calc-operator" data-val="/">/</button>
+
+        <!-- Row 2 -->
+        <button class="calc-btn calc-number" data-val="7">7</button>
+        <button class="calc-btn calc-number" data-val="8">8</button>
+        <button class="calc-btn calc-number" data-val="9">9</button>
+        <button class="calc-btn calc-operator" data-val="*">x</button>
+
+        <!-- Row 3 -->
+        <button class="calc-btn calc-number" data-val="4">4</button>
+        <button class="calc-btn calc-number" data-val="5">5</button>
+        <button class="calc-btn calc-number" data-val="6">6</button>
+        <button class="calc-btn calc-operator" data-val="-">-</button>
+
+        <!-- Row 4 -->
+        <button class="calc-btn calc-number" data-val="1">1</button>
+        <button class="calc-btn calc-number" data-val="2">2</button>
+        <button class="calc-btn calc-number" data-val="3">3</button>
+        <button class="calc-btn calc-operator" data-val="+">+</button>
+
+        <!-- Row 5 (0 spans 2 columns) -->
+        <button class="calc-btn calc-number" data-val="0">0</button>
+        <button class="calc-btn calc-number" data-val=".">.</button>
+        <button class="calc-btn calc-eq" data-val="=">=</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
