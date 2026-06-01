@@ -1,6 +1,15 @@
 // This variable will hold the calculator display input.
 let displayElement;
 
+// This variable will hold the dark mode button.
+let themeButton;
+
+// This variable will hold the icon inside the dark mode button.
+let themeIcon;
+
+// This variable will hold the text inside the dark mode button.
+let themeText;
+
 // This is the number currently showing on the display.
 let currentValue = '0';
 
@@ -73,6 +82,21 @@ function convertToPercentage() {
   updateDisplay();
 }
 
+// This function turns dark mode on and off.
+function toggleDarkMode() {
+  document.body.classList.toggle('dark-mode');
+
+  if (document.body.classList.contains('dark-mode')) {
+    themeIcon.innerHTML = '&#9728;';
+    themeText.textContent = 'Light Mode';
+    themeButton.setAttribute('aria-label', 'Turn on light mode');
+  } else {
+    themeIcon.innerHTML = '&#9790;';
+    themeText.textContent = 'Dark Mode';
+    themeButton.setAttribute('aria-label', 'Turn on dark mode');
+  }
+}
+
 // This function decides which special button was clicked.
 function handleFunction(functionValue) {
   if (functionValue === 'AC') {
@@ -132,12 +156,17 @@ function clickEventHandler(event) {
 // This function connects every button to the click event handler.
 function setupCalculator() {
   displayElement = document.getElementById('result');
+  themeButton = document.getElementById('theme-toggle');
+  themeIcon = document.getElementById('theme-icon');
+  themeText = document.getElementById('theme-text');
 
   const buttons = document.querySelectorAll('.calc-btn');
 
   buttons.forEach(function (button) {
     button.addEventListener('click', clickEventHandler);
   });
+
+  themeButton.addEventListener('click', toggleDarkMode);
 
   updateDisplay();
 }

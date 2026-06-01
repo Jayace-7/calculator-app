@@ -21,6 +21,12 @@ body
   background: linear-gradient(135deg, #064e4b, #0f766e, #99f6e4);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+body.dark-mode
+{
+  background: linear-gradient(135deg, #020617, #111827, #334155);
 }
 
 .calculator
@@ -43,6 +49,62 @@ body
 
 }
 
+body.dark-mode .calculator
+{
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+.theme-toggle
+{
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(3, 158, 124, 0.15);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  transition: background 0.25s ease,
+    color 0.25s ease,
+    transform 0.1s ease;
+}
+
+.theme-toggle span:first-child
+{
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.theme-toggle:hover
+{
+  background: #ffffff;
+  color: #0f766e;
+  transform: translateY(-2px);
+}
+
+body.dark-mode .theme-toggle
+{
+  background: rgba(250, 204, 21, 0.16);
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #fde68a;
+}
+
+body.dark-mode .theme-toggle:hover
+{
+  background: #fde68a;
+  color: white;
+}
+
 .display
 {
   /* display container */
@@ -62,6 +124,12 @@ body
   font-size: 1.5rem;
 }
 
+body.dark-mode .display
+{
+  background-color: #111827;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
 .display input
 {
   width: 100%;
@@ -70,6 +138,11 @@ body
   background: transparent;
   text-align: right;
   font: inherit;
+}
+
+body.dark-mode .display input
+{
+  color: #f8fafc;
 }
 
 .keypad
@@ -114,6 +187,12 @@ body
   background: #ffffff;
 }
 
+body.dark-mode .calc-number
+{
+  background: white;
+  color: rgb(8, 196, 149);
+}
+
 .calc-number:hover {
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(34, 211, 238, 0.55);
@@ -135,6 +214,13 @@ body
 .calc-ac
 {
   background: #d4d4d8;
+}
+
+body.dark-mode .calc-func,
+body.dark-mode .calc-ac
+{
+  background: #475569;
+  color: #f8fafc;
 }
 
 .calc-func,
@@ -160,6 +246,13 @@ body
 .calc-eq
 {
   background: #f59e0b;
+  color: #ffffff;
+}
+
+body.dark-mode .calc-operator,
+body.dark-mode .calc-eq
+{
+  background: #22c55e;
   color: #ffffff;
 }
 
