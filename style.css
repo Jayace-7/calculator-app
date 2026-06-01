@@ -96,6 +96,7 @@ body.dark-mode .calculator
   font-weight: 700;
   padding: 0.6rem 1rem;
   pointer-events: auto;
+  margin-top: 10px;
   transition: background 0.25s ease,
     color 0.25s ease,
     transform 0.1s ease;
